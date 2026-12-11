@@ -447,3 +447,21 @@ h2.section-label {
   font-weight: 400;
   line-height: 1.6;
 }
+
+/* --- Service lines (home, Shopify page) --- */
+
+.services {
+  list-style: none;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.services li {
+  line-height: 1.7;
+}
+
+.services strong {
+  font-weight: 600;
+}
