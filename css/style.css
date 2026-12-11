@@ -431,6 +431,47 @@ html[data-theme="light"] #theme-toggle .icon-moon {
   display: none;
 }
 
+/* --- Portfolio cards (stretched title link) --- */
+
+.card {
+  position: relative;
+  cursor: pointer;
+}
+
+.card .title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card .meta a,
+.card button {
+  position: relative;
+  z-index: 2;
+}
+
+.card .shot {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover .shot,
+.card:focus-within .shot {
+  border-color: color-mix(in srgb, var(--color-text) 28%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-text) 12%, transparent);
+  transform: translateY(-2px);
+}
+
+.card:has(.title a:focus-visible) {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.card .title a:focus-visible {
+  outline: none;
+}
+
 /* --- Focus styles --- */
 
 a:focus-visible,
