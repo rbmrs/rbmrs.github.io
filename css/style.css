@@ -439,3 +439,11 @@ button:focus-visible {
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* --- Section headings (were <p class="section-label">) --- */
+
+h2.section-label {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
