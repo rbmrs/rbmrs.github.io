@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      // Older versions kept the choice forever; drop it so the system rules again.
+      try {
+        localStorage.removeItem('theme');
+      } catch (e) {}
+      try {
+        var stored = sessionStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Nordkyn Heritage: Shopify demo store — Rafael Moraes</title>
+  <meta name="description" content="Case page for Nordkyn Heritage, my own demo Shopify store on Dawn 15.2: a custom trust bar, a tabbed Look Inside preview and a themed stylesheet. Not client work.">
+  <link rel="canonical" href="https://rbmrs.dev/nordkyn">
+  <meta property="og:title" content="Nordkyn Heritage: Shopify demo store — Rafael Moraes">
+  <meta property="og:description" content="Case page for Nordkyn Heritage, my own demo Shopify store on Dawn 15.2: a custom trust bar, a tabbed Look Inside preview and a themed stylesheet. Not client work.">
+  <meta property="og:image" content="https://rbmrs.dev/assets/portfolio/nordkyn.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+.container{max-width:46rem}
+.badge-demo{display:inline-block;font-size:.8125rem;color:var(--color-muted);border:1px solid color-mix(in srgb,var(--color-text) 25%,transparent);border-radius:999px;padding:.15rem .7rem;margin-bottom:1rem}
+.facts{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.facts li{line-height:1.7}.facts strong{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 0}
+figure{margin:0 0 1.5rem}figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
+figcaption{font-size:.8125rem;color:var(--color-muted);margin-top:.4rem;line-height:1.5}
+.phone{max-width:15rem}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.pair+figcaption,.note{font-size:.9375rem;color:var(--color-muted)}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="./">rbmrs.dev</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./portfolio">Portfolio</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./shopify">Shopify</a><span class="crumbs-sep" aria-hidden="true">/</span><span aria-current="page">Nordkyn Heritage</span>
+    </nav>
+
+    <main>
+      <section>
+        <p class="badge-demo">Demo store · my own project, not client work</p>
+        <h1 class="section-label" style="font-size:1.5rem;color:var(--color-text);font-family:var(--font-heading);font-weight:600;line-height:1.25">Nordkyn Heritage</h1>
+        <p>A small Shopify store I built to sell digital field manuals, set up the way I would set up a client theme: Dawn as the base, a few custom sections written in Liquid, and a stylesheet that gives it its own look. The products are demo listings.</p>
+        <p class="cta"><a href="https://nordkyn.myshopify.com" target="_blank" rel="noopener noreferrer">Visit the live store ↗</a></p>
+      </section>
+
+      <section>
+        <h2 class="section-label">At a glance</h2>
+        <ul class="facts">
+          <li><strong>Theme:</strong> Dawn 15.2.0 (Online Store 2.0, JSON templates, sections everywhere).</li>
+          <li><strong>Catalog:</strong> three field manuals plus a bundle at 25% off, all instant digital downloads.</li>
+          <li><strong>Also set up:</strong> announcement bar, menu, policy pages and a test checkout with Shopify's test gateway.</li>
+          <li><strong>Setup:</strong> products, collections and theme files were created through the Shopify Admin API with a small TypeScript generator I wrote.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-label">Home page</h2>
+        <figure><img src="assets/portfolio/nordkyn-home-desktop.webp" alt="Nordkyn Heritage home page on desktop: dark mountain banner with a headline and two buttons" width="1200" height="750" loading="lazy"><figcaption>Desktop, 1440 px wide.</figcaption></figure>
+        <figure class="phone"><img src="assets/portfolio/nordkyn-home-mobile.webp" alt="Nordkyn Heritage home page on a phone: centered headline, two full-width buttons and the start of the trust bar" width="520" height="1125" loading="lazy"><figcaption>Phone, 390 px wide.</figcaption></figure>
+        <p>The banner, featured collection, image-with-text block, header and footer are stock Dawn sections, configured through the theme editor settings. The banner uses a full-width mountain photo with centered text and two buttons that stack at full width on a phone.</p>
+      </section>
+
+      <section>
+        <h2 class="section-label">Custom Liquid sections</h2>
+        <p>Two sections on the home page are custom, not stock Dawn. Both have their own markup and CSS and are dropped into the page like any other section.</p>
+        <p><strong>Trust bar.</strong> Four short promises under the banner. It is a four-column grid on desktop, two columns on tablets and one on phones.</p>
+        <figure><img src="assets/portfolio/nordkyn-trust-desktop.webp" alt="The trust bar on desktop: four items with icons for instant download, compatibility, lifetime updates and file replacement" width="1200" height="107" loading="lazy"><figcaption>Trust bar, desktop. On a 390 px phone the same section becomes one column.</figcaption></figure>
+        <p><strong>Look Inside preview.</strong> A tabbed section where visitors switch between the full collection and each manual, with a product image, a short feature list, the price and a button to the product page. The tabs are plain buttons with ARIA roles, and the card stacks into a single column on phones.</p>
+        <figure><img src="assets/portfolio/nordkyn-lookinside-desktop.webp" alt="The Look Inside section on desktop: tab buttons above a card showing the bundle image, features and price" width="1200" height="1078" loading="lazy"><figcaption>Desktop.</figcaption></figure>
+        <figure class="phone"><img src="assets/portfolio/nordkyn-lookinside-mobile.webp" alt="The Look Inside section on a phone: tabs stacked above the bundle image and details" width="520" height="1533" loading="lazy"><figcaption>Phone (top part of the section).</figcaption></figure>
+      </section>
+
+      <section>
+        <h2 class="section-label">Theme styling and scripts</h2>
+        <ul class="facts">
+          <li><strong>Stylesheet:</strong> one extra file, <code>custom-luxury.css</code>, sets the colour palette, heading font (Cinzel) and body font (Plus Jakarta Sans), the announcement bar, header blur, and product card hover.</li>
+          <li><strong>Script:</strong> <code>nordkyn-localization.js</code> adds a region selector and formats prices with the shopper's active currency.</li>
+          <li><strong>Mobile:</strong> the trust bar grid steps down from four columns to two at 989 px and to one at 600 px.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-label">Notes</h2>
+        <p class="note">This is a demo store I made for my own portfolio. It is not a client project and has no sales or traffic figures to share. I don't have a before and after comparison for it, so I haven't made one up.</p>
+        <p class="cta"><a href="https://nordkyn.myshopify.com" target="_blank" rel="noopener noreferrer">Visit the live store ↗</a><a href="./shopify">← Back to Shopify</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <ul>
+        <li>
+          <a href="mailto:rafael@rbm.rs" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/rbmrs" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/rafael-moraes-a4942123/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/rbmrs_" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+      <button id="theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="icon-sun">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </span>
+        <span class="icon-moon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+          </svg>
+        </span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var button = document.getElementById('theme-toggle');
+      if (!button) return;
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      function system() {
+        return media.matches ? 'dark' : 'light';
+      }
+      function override() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        return attr === 'light' || attr === 'dark' ? attr : null;
+      }
+      function current() {
+        return override() || system();
+      }
+      // Without an override, the page follows the system setting again.
+      function clearOverride() {
+        document.documentElement.removeAttribute('data-theme');
+        try {
+          sessionStorage.removeItem('theme');
+        } catch (e) {}
+      }
+      function updateLabel() {
+        var target = current() === 'dark' ? 'light' : 'dark';
+        button.setAttribute('aria-label', 'Switch to ' + target + ' theme');
+        button.title = button.getAttribute('aria-label');
+      }
+      button.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        if (next === system()) {
+          clearOverride();
+        } else {
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            sessionStorage.setItem('theme', next);
+          } catch (e) {}
+        }
+        updateLabel();
+      });
+      function onSystemChange() {
+        if (override() === system()) clearOverride();
+        updateLabel();
+      }
+      if (media.addEventListener) {
+        media.addEventListener('change', onSystemChange);
+      } else if (media.addListener) {
+        media.addListener(onSystemChange);
+      }
+      updateLabel();
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b37c30e7a0554e7390c064aa9ed43f64"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
