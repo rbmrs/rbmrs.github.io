@@ -40,7 +40,7 @@
       "pluginData": {
         "resource": "git:directory",
         "url": "https://github.com/rbmrs/rbmrs.github.io.git",
-        "ref": "cursor/harbor-mutual-aid-um-d9f4",
+        "ref": "5c0729e2865860d14308d9d2d9bcdd24cbd74e4d",
         "path": "wordpress-demos/harbor-mutual-aid/plugin/hma-dashboards"
       },
       "options": {
