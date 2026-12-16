@@ -282,19 +282,22 @@ function hma_seed_activities() {
 	);
 
 	foreach ( $items as $item ) {
-		$post_id = wp_insert_post(
+		$event_ts = strtotime( $item['when'] );
+		// Keep post_date in the past so WP does not schedule future-dated publishes.
+		$post_id  = wp_insert_post(
 			array(
 				'post_type'   => 'hma_activity',
 				'post_title'  => $item['title'],
 				'post_status' => 'publish',
 				'post_author' => $item['user'] ? $item['user'] : 1,
-				'post_date'   => gmdate( 'Y-m-d H:i:s', strtotime( $item['when'] ) ),
+				'post_date'   => gmdate( 'Y-m-d H:i:s', min( $event_ts, time() - DAY_IN_SECONDS ) ),
 			)
 		);
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
 			update_post_meta( $post_id, 'hma_type', $item['type'] );
 			update_post_meta( $post_id, 'hma_status', $item['status'] );
 			update_post_meta( $post_id, 'hma_member', $item['user'] );
+			update_post_meta( $post_id, 'hma_event_date', gmdate( 'Y-m-d', $event_ts ) );
 			if ( isset( $item['hours'] ) ) {
 				update_post_meta( $post_id, 'hma_hours', $item['hours'] );
 			}
