@@ -22,32 +22,8 @@ function hma_register_cpt() {
 
 function hma_ensure_roles() {
 	$defs = array(
-		'volunteer' => array(
-			'title' => 'Volunteer',
-			'meta'  => array(
-				'_um_can_access_wpadmin'      => 0,
-				'_um_can_edit_profile'        => 1,
-				'_um_can_edit_everyone'       => 0,
-				'_um_can_delete_profile'      => 0,
-				'_um_status'                  => 'approved',
-				'_um_priority'                => 10,
-				'_um_default_homepage'        => 1,
-				'_um_redirect_after_login'    => 'redirect_profile',
-			),
-		),
-		'sponsor'   => array(
-			'title' => 'Sponsor',
-			'meta'  => array(
-				'_um_can_access_wpadmin'      => 0,
-				'_um_can_edit_profile'        => 1,
-				'_um_can_edit_everyone'       => 0,
-				'_um_can_delete_profile'      => 0,
-				'_um_status'                  => 'approved',
-				'_um_priority'                => 10,
-				'_um_default_homepage'        => 1,
-				'_um_redirect_after_login'    => 'redirect_profile',
-			),
-		),
+		'volunteer' => 'Volunteer',
+		'sponsor'   => 'Sponsor',
 	);
 
 	$um_roles = get_option( 'um_roles', array() );
@@ -55,30 +31,90 @@ function hma_ensure_roles() {
 		$um_roles = array();
 	}
 
-	foreach ( $defs as $id => $def ) {
-		$wp_role = 'um_' . $id;
-		if ( ! get_role( $wp_role ) ) {
-			add_role(
-				$wp_role,
-				$def['title'],
-				array(
-					'read' => true,
-				)
-			);
-		}
-		update_option( "um_role_{$id}_meta", array_merge( array( '_um_is_custom' => 1 ), $def['meta'] ) );
+	foreach ( $defs as $id => $title ) {
+		$meta = array(
+			'name'                        => $title,
+			'_um_is_custom'               => '1',
+			'_um_can_access_wpadmin'      => 0,
+			'_um_can_edit_profile'        => 1,
+			'_um_can_edit_everyone'       => 0,
+			'_um_can_delete_profile'      => 0,
+			'_um_status'                  => 'approved',
+			'_um_priority'                => 10,
+			'_um_default_homepage'        => 0,
+			'_um_redirect_after_login'    => 'redirect_url',
+			'_um_login_redirect_url'      => '',
+			'wp_capabilities'             => array( 'read' => true ),
+		);
+		update_option( "um_role_{$id}_meta", $meta );
+
 		if ( ! in_array( $id, $um_roles, true ) ) {
 			$um_roles[] = $id;
 		}
+
+		$wp_role = 'um_' . $id;
+		if ( ! get_role( $wp_role ) ) {
+			add_role( $wp_role, $title, array( 'read' => true ) );
+		}
 	}
-	update_option( 'um_roles', $um_roles );
+
+	update_option( 'um_roles', array_values( array_unique( $um_roles ) ) );
+
+	if ( function_exists( 'wp_roles' ) ) {
+		$GLOBALS['wp_roles'] = null;
+		wp_roles();
+	}
+}
+
+function hma_assign_role( $user_id, $role_key ) {
+	$wp_role = 'um_' . $role_key;
+	$user    = new WP_User( $user_id );
+	$user->set_role( $wp_role );
+	update_user_meta( $user_id, 'role', $wp_role );
+	update_user_meta( $user_id, 'account_status', 'approved' );
+
+	if ( function_exists( 'UM' ) && UM()->roles() ) {
+		UM()->roles()->set_role( $user_id, $wp_role );
+	}
+}
+
+function hma_demo_role_for_user( $user_id ) {
+	$user_id = (int) $user_id;
+	if ( $user_id && $user_id === (int) get_option( 'hma_user_sponsor' ) ) {
+		return 'sponsor';
+	}
+	if ( $user_id && $user_id === (int) get_option( 'hma_user_volunteer' ) ) {
+		return 'volunteer';
+	}
+
+	$user = get_userdata( $user_id );
+	if ( $user ) {
+		$roles = (array) $user->roles;
+		if ( in_array( 'um_sponsor', $roles, true ) ) {
+			return 'sponsor';
+		}
+		if ( in_array( 'um_volunteer', $roles, true ) ) {
+			return 'volunteer';
+		}
+	}
+
+	$meta = (string) get_user_meta( $user_id, 'role', true );
+	if ( false !== strpos( $meta, 'sponsor' ) ) {
+		return 'sponsor';
+	}
+	if ( false !== strpos( $meta, 'volunteer' ) ) {
+		return 'volunteer';
+	}
+
+	return '';
 }
 
 function hma_maybe_seed() {
 	if ( ! get_option( 'hma_needs_seed' ) ) {
+		hma_repair_demo_users();
 		return;
 	}
-	if ( ! function_exists( 'um_user' ) && ! class_exists( 'UM' ) ) {
+	if ( ! class_exists( 'UM' ) && ! function_exists( 'UM' ) ) {
 		return;
 	}
 
@@ -86,8 +122,23 @@ function hma_maybe_seed() {
 	hma_seed_users();
 	hma_seed_activities();
 	hma_seed_pages();
+	hma_point_role_redirects();
 	delete_option( 'hma_needs_seed' );
 	update_option( 'hma_seeded', 1 );
+}
+
+function hma_repair_demo_users() {
+	if ( ! get_option( 'hma_seeded' ) ) {
+		return;
+	}
+	hma_ensure_roles();
+	foreach ( array( 'volunteer', 'sponsor' ) as $role ) {
+		$id = (int) get_option( 'hma_user_' . $role );
+		if ( $id ) {
+			hma_assign_role( $id, $role );
+		}
+	}
+	hma_point_role_redirects();
 }
 
 function hma_seed_users() {
@@ -100,13 +151,13 @@ function hma_seed_users() {
 			'first' => 'Maya',
 			'last'  => 'Chen',
 			'meta'  => array(
-				'hma_hours'             => 42,
-				'hma_shifts_done'       => 18,
-				'hma_neighborhood'      => 'East Pier',
-				'hma_joined'            => '2025-03-12',
-				'hma_skills'            => 'Food packing, delivery, intake desk',
-				'hma_profile_complete'  => 85,
-				'description'           => 'Weekend volunteer focused on pantry packing and neighborhood delivery routes.',
+				'hma_hours'            => 42,
+				'hma_shifts_done'      => 18,
+				'hma_neighborhood'     => 'East Pier',
+				'hma_joined'           => '2025-03-12',
+				'hma_skills'           => 'Food packing, delivery, intake desk',
+				'hma_profile_complete' => 85,
+				'description'          => 'Weekend volunteer focused on pantry packing and neighborhood delivery routes.',
 			),
 		),
 		'sponsor'   => array(
@@ -117,13 +168,13 @@ function hma_seed_users() {
 			'first' => 'Jordan',
 			'last'  => 'Okonkwo',
 			'meta'  => array(
-				'hma_pledged'           => 2400,
-				'hma_gifts'             => 6,
-				'hma_org'               => 'North Wharf Collective',
-				'hma_joined'            => '2024-11-02',
-				'hma_focus'             => 'Pantry restock & winter coats',
-				'hma_profile_complete'  => 92,
-				'description'           => 'Local sponsor supporting seasonal drives and pantry restocks.',
+				'hma_pledged'          => 2400,
+				'hma_gifts'            => 6,
+				'hma_org'              => 'North Wharf Collective',
+				'hma_joined'           => '2024-11-02',
+				'hma_focus'            => 'Pantry restock & winter coats',
+				'hma_profile_complete' => 92,
+				'description'          => 'Local sponsor supporting seasonal drives and pantry restocks.',
 			),
 		),
 	);
@@ -139,12 +190,17 @@ function hma_seed_users() {
 					'display_name' => $u['name'],
 					'first_name'   => $u['first'],
 					'last_name'    => $u['last'],
-					'role'         => 'um_' . $role,
 				)
 			);
 		} else {
-			$wp_user = new WP_User( $id );
-			$wp_user->set_role( 'um_' . $role );
+			wp_update_user(
+				array(
+					'ID'           => $id,
+					'display_name' => $u['name'],
+					'first_name'   => $u['first'],
+					'last_name'    => $u['last'],
+				)
+			);
 			wp_set_password( $u['pass'], $id );
 		}
 		if ( is_wp_error( $id ) ) {
@@ -153,13 +209,21 @@ function hma_seed_users() {
 		foreach ( $u['meta'] as $key => $value ) {
 			update_user_meta( $id, $key, $value );
 		}
-		update_user_meta( $id, 'account_status', 'approved' );
+		hma_assign_role( $id, $role );
 		update_option( 'hma_user_' . $role, (int) $id );
 	}
 }
 
 function hma_seed_activities() {
-	if ( wp_count_posts( 'hma_activity' )->publish > 0 ) {
+	$existing = get_posts(
+		array(
+			'post_type'      => 'hma_activity',
+			'posts_per_page' => 1,
+			'post_status'    => 'publish',
+			'fields'         => 'ids',
+		)
+	);
+	if ( $existing ) {
 		return;
 	}
 
@@ -223,7 +287,7 @@ function hma_seed_activities() {
 				'post_type'   => 'hma_activity',
 				'post_title'  => $item['title'],
 				'post_status' => 'publish',
-				'post_author' => $item['user'],
+				'post_author' => $item['user'] ? $item['user'] : 1,
 				'post_date'   => gmdate( 'Y-m-d H:i:s', strtotime( $item['when'] ) ),
 			)
 		);
@@ -260,9 +324,15 @@ function hma_seed_pages() {
 		),
 	);
 
-	foreach ( $pages as $key => $page ) {
+	foreach ( $pages as $page ) {
 		$existing = (int) get_option( $page['option'] );
 		if ( $existing && get_post( $existing ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $existing,
+					'post_content' => $page['content'],
+				)
+			);
 			continue;
 		}
 		$id = wp_insert_post(
@@ -278,26 +348,36 @@ function hma_seed_pages() {
 		}
 	}
 
-	$login_id = (int) get_option( 'hma_page_login' );
-	if ( $login_id ) {
-		update_option( 'show_on_front', 'page' );
-		update_option( 'page_on_front', $login_id );
+	// Keep posts as front page to avoid login redirect loops with UM.
+	update_option( 'show_on_front', 'posts' );
+}
+
+function hma_point_role_redirects() {
+	$vol = (int) get_option( 'hma_page_volunteer' );
+	$spo = (int) get_option( 'hma_page_sponsor' );
+	if ( $vol ) {
+		$meta = get_option( 'um_role_volunteer_meta', array() );
+		$meta['_um_login_redirect_url'] = get_permalink( $vol );
+		update_option( 'um_role_volunteer_meta', $meta );
+	}
+	if ( $spo ) {
+		$meta = get_option( 'um_role_sponsor_meta', array() );
+		$meta['_um_login_redirect_url'] = get_permalink( $spo );
+		update_option( 'um_role_sponsor_meta', $meta );
 	}
 }
 
 function hma_dashboard_url_for_user( $user_id ) {
-	$user = get_userdata( $user_id );
-	if ( ! $user ) {
-		return '';
-	}
-	if ( in_array( 'um_sponsor', (array) $user->roles, true ) ) {
+	$role = hma_demo_role_for_user( $user_id );
+	if ( 'sponsor' === $role ) {
 		$id = (int) get_option( 'hma_page_sponsor' );
-	} elseif ( in_array( 'um_volunteer', (array) $user->roles, true ) ) {
-		$id = (int) get_option( 'hma_page_volunteer' );
-	} else {
-		return '';
+		return $id ? get_permalink( $id ) : home_url( '/sponsor-dashboard/' );
 	}
-	return $id ? get_permalink( $id ) : '';
+	if ( 'volunteer' === $role ) {
+		$id = (int) get_option( 'hma_page_volunteer' );
+		return $id ? get_permalink( $id ) : home_url( '/volunteer-dashboard/' );
+	}
+	return '';
 }
 
 function hma_handle_switch() {
@@ -312,8 +392,14 @@ function hma_handle_switch() {
 	if ( ! $user_id ) {
 		return;
 	}
+	hma_assign_role( $user_id, $role );
 	wp_set_current_user( $user_id );
 	wp_set_auth_cookie( $user_id, true );
-	wp_safe_redirect( hma_dashboard_url_for_user( $user_id ) );
+
+	$url = hma_dashboard_url_for_user( $user_id );
+	if ( ! $url ) {
+		$url = home_url( 'sponsor' === $role ? '/sponsor-dashboard/' : '/volunteer-dashboard/' );
+	}
+	wp_safe_redirect( $url );
 	exit;
 }

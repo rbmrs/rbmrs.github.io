@@ -94,13 +94,24 @@ function hma_render_dashboard( $atts ) {
 		return '<p class="hma-note">Please <a href="' . esc_url( $url ) . '">log in</a> to view this dashboard.</p>';
 	}
 
-	$user_id = get_current_user_id();
-	$user    = get_userdata( $user_id );
-	$roles   = (array) $user->roles;
-	$needed  = 'um_' . $role;
-	if ( ! in_array( $needed, $roles, true ) && ! current_user_can( 'manage_options' ) ) {
+	$user_id   = get_current_user_id();
+	$demo_role = hma_demo_role_for_user( $user_id );
+	if ( $demo_role && $demo_role !== $role && ! current_user_can( 'manage_options' ) ) {
 		$mine = hma_dashboard_url_for_user( $user_id );
 		return '<p class="hma-note">This dashboard is for ' . esc_html( $role ) . 's. <a href="' . esc_url( $mine ?: home_url( '/' ) ) . '">Go to your dashboard</a>.</p>';
+	}
+	if ( ! $demo_role && ! current_user_can( 'manage_options' ) ) {
+		$login = (int) get_option( 'hma_page_login' );
+		$url   = $login ? get_permalink( $login ) : home_url( '/member-login/' );
+		return '<p class="hma-note">Please <a href="' . esc_url( $url ) . '">open a demo account</a> to view this dashboard.</p>';
+	}
+
+	// When an admin previews, show the requested role’s seeded user data.
+	if ( current_user_can( 'manage_options' ) && $demo_role !== $role ) {
+		$seeded = (int) get_option( 'hma_user_' . $role );
+		if ( $seeded ) {
+			$user_id = $seeded;
+		}
 	}
 
 	return 'sponsor' === $role ? hma_sponsor_dashboard( $user_id ) : hma_volunteer_dashboard( $user_id );
@@ -267,9 +278,7 @@ function hma_profile_tabs( $tabs ) {
 	if ( ! is_user_logged_in() ) {
 		return $tabs;
 	}
-	$user  = wp_get_current_user();
-	$roles = (array) $user->roles;
-	if ( ! array_intersect( array( 'um_volunteer', 'um_sponsor' ), $roles ) ) {
+	if ( ! hma_demo_role_for_user( get_current_user_id() ) ) {
 		return $tabs;
 	}
 	$tabs['hma_dash'] = array(
@@ -281,8 +290,6 @@ function hma_profile_tabs( $tabs ) {
 }
 
 function hma_profile_tab_content() {
-	$user  = wp_get_current_user();
-	$roles = (array) $user->roles;
-	$role  = in_array( 'um_sponsor', $roles, true ) ? 'sponsor' : 'volunteer';
+	$role = hma_demo_role_for_user( get_current_user_id() ) ?: 'volunteer';
 	echo do_shortcode( '[hma_dashboard role="' . esc_attr( $role ) . '"]' );
 }
