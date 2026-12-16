@@ -1,0 +1,67 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Harbor Mutual Aid — Ultimate Member dashboards",
+    "description": "Volunteer and Sponsor member dashboards built on Ultimate Member with a small custom plugin.",
+    "author": "rbmrs",
+    "categories": ["ultimate-member", "membership", "demo"]
+  },
+  "landingPage": "/volunteer-dashboard/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "twentytwentyfour"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "ultimate-member"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/rbmrs/rbmrs.github.io.git",
+        "ref": "cursor/harbor-mutual-aid-um-d9f4",
+        "path": "wordpress-demos/harbor-mutual-aid/plugin/hma-dashboards"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Harbor Mutual Aid",
+        "blogdescription": "Community volunteer network (demo)"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; if ( function_exists( 'hma_activate' ) ) { hma_activate(); } if ( function_exists( 'hma_maybe_seed' ) ) { hma_maybe_seed(); } echo 'HMA seeded';"
+    },
+    {
+      "step": "login",
+      "username": "maya.chen",
+      "password": "VolunteerDemo1!"
+    }
+  ]
+}
