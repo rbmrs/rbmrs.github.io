@@ -133,10 +133,12 @@ function hma_activity_list( $posts, $mode ) {
 	$html = '<ul class="hma-activity">';
 	foreach ( $posts as $post ) {
 		$status = get_post_meta( $post->ID, 'hma_status', true );
+		$when   = get_post_meta( $post->ID, 'hma_event_date', true );
+		$label  = $when ? date_i18n( 'M j, Y', strtotime( $when ) ) : get_the_date( 'M j, Y', $post );
 		$extra  = 'shift' === $mode
 			? get_post_meta( $post->ID, 'hma_hours', true ) . ' hrs'
 			: '$' . number_format( (float) get_post_meta( $post->ID, 'hma_amount', true ) );
-		$html  .= '<li><div><strong>' . esc_html( get_the_title( $post ) ) . '</strong><span class="hma-activity__meta">' . esc_html( get_the_date( 'M j, Y', $post ) ) . ' · ' . esc_html( $extra ) . '</span></div><span class="hma-pill hma-pill--' . esc_attr( $status ) . '">' . esc_html( $status ) . '</span></li>';
+		$html  .= '<li><div><strong>' . esc_html( get_the_title( $post ) ) . '</strong><span class="hma-activity__meta">' . esc_html( $label ) . ' · ' . esc_html( $extra ) . '</span></div><span class="hma-pill hma-pill--' . esc_attr( $status ) . '">' . esc_html( $status ) . '</span></li>';
 	}
 	$html .= '</ul>';
 	return $html;
