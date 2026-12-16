@@ -56,7 +56,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php'; if ( function_exists( 'hma_activate' ) ) { hma_activate(); } if ( function_exists( 'hma_maybe_seed' ) ) { hma_maybe_seed(); } echo 'HMA seeded';"
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\nif ( function_exists( 'hma_ensure_roles' ) ) { hma_ensure_roles(); }\nupdate_option( 'hma_needs_seed', 1 );\nif ( function_exists( 'hma_maybe_seed' ) ) { hma_maybe_seed(); }\nif ( function_exists( 'hma_repair_demo_users' ) ) { hma_repair_demo_users(); }\n$v = (int) get_option( 'hma_user_volunteer' );\n$s = (int) get_option( 'hma_user_sponsor' );\necho 'HMA seeded v=' . $v . ' s=' . $s . ' roles=' . implode( ',', (array) ( get_userdata( $v )->roles ?? array() ) );\n"
     },
     {
       "step": "login",

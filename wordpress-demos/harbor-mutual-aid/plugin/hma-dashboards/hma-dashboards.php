@@ -26,6 +26,14 @@ add_action( 'wp_enqueue_scripts', 'hma_assets' );
 add_action( 'template_redirect', 'hma_handle_switch' );
 add_filter( 'login_redirect', 'hma_login_redirect', 20, 3 );
 add_action( 'um_on_login_before_redirect', 'hma_um_login_redirect', 10, 1 );
+add_filter( 'show_admin_bar', 'hma_hide_admin_bar' );
+
+function hma_hide_admin_bar( $show ) {
+	if ( is_user_logged_in() && hma_demo_role_for_user( get_current_user_id() ) ) {
+		return false;
+	}
+	return $show;
+}
 
 function hma_activate() {
 	hma_register_cpt();
