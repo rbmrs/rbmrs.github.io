@@ -1,0 +1,34 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Fernhill Nursery: mobile layout repair, before and after",
+    "description": "A fictional nursery site with a layout broken on purpose and the repaired version next to it.",
+    "author": "rbmrs",
+    "categories": ["responsive", "css", "demo"]
+  },
+  "landingPage": "/?compare=1",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "wordpress.org/themes", "slug": "twentytwentyfive" },
+      "options": { "activate": false }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/rbmrs/rbmrs.github.io.git",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress-demos/fernhill-nursery/theme/fernhill-nursery"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": { "blogname": "Fernhill Nursery", "blogdescription": "Plant nursery (demo)" }
+    }
+  ]
+}

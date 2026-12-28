@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "base", "name": "Paper", "color": "#fbf8ef" },
+        { "slug": "contrast", "name": "Ink", "color": "#1d2a1f" },
+        { "slug": "accent-1", "name": "Moss", "color": "#2f5a3a" },
+        { "slug": "accent-2", "name": "Poppy", "color": "#c2412d" },
+        { "slug": "accent-3", "name": "Straw", "color": "#ecdfb6" },
+        { "slug": "accent-4", "name": "Stone", "color": "#5c6658" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "manrope",
+          "name": "Manrope",
+          "fontFamily": "Manrope, sans-serif",
+          "fontFace": [
+            { "fontFamily": "Manrope", "fontWeight": "200 800", "fontStyle": "normal", "src": [ "file:./assets/fonts/manrope.woff2" ] }
+          ]
+        },
+        {
+          "slug": "platypi",
+          "name": "Platypi",
+          "fontFamily": "Platypi, serif",
+          "fontFace": [
+            { "fontFamily": "Platypi", "fontWeight": "300 800", "fontStyle": "normal", "src": [ "file:./assets/fonts/platypi.woff2" ] }
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "typography": { "fontFamily": "var:preset|font-family|manrope", "fontSize": "17px", "fontWeight": "450", "lineHeight": "1.6", "letterSpacing": "0" },
+    "spacing": { "blockGap": "0" },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "var:preset|font-family|platypi", "fontWeight": "500", "letterSpacing": "-0.02em", "lineHeight": "1.08" } }
+    }
+  }
+}
