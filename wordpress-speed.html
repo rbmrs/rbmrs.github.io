@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      // Older versions kept the choice forever; drop it so the system rules again.
+      try {
+        localStorage.removeItem('theme');
+      } catch (e) {}
+      try {
+        var stored = sessionStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Speeding up a slow WordPress site — Rafael Moraes</title>
+  <meta name="description" content="A WordPress demo site built slow on purpose and then repaired: Lighthouse phone score 62 before, 100 after, with the full reports. Fictional business, not client work.">
+  <meta property="og:title" content="Speeding up a slow WordPress site — Rafael Moraes">
+  <meta property="og:description" content="A WordPress demo site built slow on purpose and then repaired: Lighthouse phone score 62 before, 100 after, with the full reports. Fictional business, not client work.">
+  <meta property="og:image" content="https://rbmrs.dev/assets/portfolio/halden.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+.container{max-width:46rem}
+.badge-demo{display:inline-block;font-size:.8125rem;color:var(--color-muted);border:1px solid color-mix(in srgb,var(--color-text) 25%,transparent);border-radius:999px;padding:.15rem .7rem;margin-bottom:1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 0}
+.note{font-size:.9375rem;color:var(--color-muted)}
+.fixes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.fixes h3{font-size:1rem;font-weight:600;margin-bottom:.25rem}.fixes p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:26rem;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid color-mix(in srgb,var(--color-text) 15%,transparent)}
+td:last-child{font-weight:600}
+.wide{width:min(72rem,100vw - 2*var(--spacing));margin:0 0 0 50%;translate:-50% 0}
+.wide .scroll{border-radius:6px}.wide img{display:block;width:100%;min-width:44rem;height:auto;border-radius:6px}
+figcaption{font-size:.875rem;color:var(--color-muted);margin-top:.5rem}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="./">rbmrs.dev</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./portfolio">Portfolio</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./wordpress">WordPress</a><span class="crumbs-sep" aria-hidden="true">/</span><span aria-current="page">Speed</span>
+    </nav>
+
+    <main>
+<section>
+        <p class="badge-demo">Demo site · fictional business, not client work</p>
+        <h1 class="section-label" style="font-size:1.5rem;color:var(--color-text);font-family:var(--font-heading);font-weight:600;line-height:1.25">Speeding up a slow WordPress site</h1>
+        <p>Halden Architects is a WordPress site I built slow on purpose, with habits that are common on real sites: full-size photos, a library for everything and no caching. Then I made it fast and kept the same content and almost the same look.</p>
+      </section>
+
+      <section>
+        <h2 class="section-label">Results on a phone</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Test results"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Lighthouse performance score</td><td>62</td><td>100</td></tr><tr><td>Largest photo or text visible (LCP)</td><td>12.1 s</td><td>1.6 s</td></tr><tr><td>First text visible (FCP)</td><td>2.1 s</td><td>0.6 s</td></tr><tr><td>Layout shift (CLS)</td><td>0.199</td><td>0.001</td></tr><tr><td>Downloaded</td><td>3.3 MB</td><td>0.23 MB</td></tr><tr><td>Requests</td><td>30</td><td>13</td></tr></tbody></table></div>
+      </section>
+
+      <section>
+        <figure class="wide" style="margin-bottom:0"><div class="scroll" tabindex="0" role="region" aria-label="Loading over time"><img src="assets/portfolio/halden-loading.webp" alt="Two rows of phone screenshots at 2, 4, 6, 9, 12 and 16 seconds. Before: the main photo is only complete at 16 seconds. After: the page is complete at 2 seconds." width="1752" height="1358" loading="lazy"></div><figcaption>Real captures of both sites on the same connection, slowed to slow 4G, 2 to 16 seconds after opening them.</figcaption></figure>
+      </section>
+
+      <section>
+        <h2 class="section-label">What I changed</h2>
+        <ol class="fixes">
+          <li><h3>1. Photos: 2.2 MB down to 0.16 MB</h3><p>The theme sent the 2560px copy of every photo to every phone. WordPress now makes WebP copies at sensible sizes, the browser picks the right one, the first photo loads first and the ones further down wait.</p></li>
+          <li><h3>2. Libraries: removed</h3><p>Bootstrap, jQuery, Slick, Animate.css and Font Awesome were loaded for one photo carousel and three icons. The carousel is now a few lines of CSS and a tiny script, and the icons are drawn in the page.</p></li>
+          <li><h3>3. Fonts: 955 KB down to 55 KB</h3><p>Five full weights of Fira Sans plus the icon font became three weights cut to Latin characters. Text shows right away in a fallback font instead of waiting.</p></li>
+          <li><h3>4. Database: one query instead of thousands of rows</h3><p>The home page loaded all 2,400 journal articles just to print how many belong to each project. One counting query does it now, and the result is saved until an article changes.</p></li>
+          <li><h3>5. Page cache</h3><p>Visitors get a saved copy of the finished page. In this test the server answered in about 110 ms before. Afterwards it took about 24 ms without the cache and 1 to 3 ms with it.</p></li>
+          <li><h3>6. Layout shift</h3><p>Photos had no width and height, so the page jumped while they arrived. Now the space is reserved.</p></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="section-label">How I measured it</h2>
+        <p>Lighthouse 13.9.1 with its default phone settings: a mid-range phone on slow 4G, simulated. I ran it five times on each version and the numbers above come from the median run. The score was the same in all five runs: 62 before and 100 after.</p>
+        <p>Both versions ran on the same computer, on WordPress 7.2 with the same photos and articles. A live site also depends on its host and on the visitor's connection, so expect different numbers there.</p>
+        <p>On desktop the gap is smaller:</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Test results"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Lighthouse performance score</td><td>91</td><td>100</td></tr><tr><td>Largest photo or text visible (LCP)</td><td>2.0 s</td><td>0.5 s</td></tr></tbody></table></div>
+        <p class="cta">Full reports: <a href="wordpress-demos/halden-speed/reports/before-mobile.html" target="_blank" rel="noopener">phone before</a><a href="wordpress-demos/halden-speed/reports/after-mobile.html" target="_blank" rel="noopener">phone after</a><a href="wordpress-demos/halden-speed/reports/before-desktop.html" target="_blank" rel="noopener">desktop before</a><a href="wordpress-demos/halden-speed/reports/after-desktop.html" target="_blank" rel="noopener">desktop after</a></p>
+      </section>
+
+      <section>
+        <h2 class="section-label">See it</h2>
+        <p>The fast version is online as a static copy, so you can click around or run your own speed test on it. The code of both themes is public, with the scripts I used to fill and measure the sites.</p>
+        <p class="cta"><a href="wordpress-demos/halden-speed/static/" target="_blank" rel="noopener">Open the fast version ↗</a><a href="https://github.com/rbmrs/rbmrs.github.io/tree/main/wordpress-demos/halden-speed/" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="./wordpress">← Back to WordPress</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <ul>
+        <li>
+          <a href="mailto:rafael@rbm.rs" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/rbmrs" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/rafael-moraes-a4942123/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/rbmrs_" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+      <button id="theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="icon-sun">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </span>
+        <span class="icon-moon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+          </svg>
+        </span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var button = document.getElementById('theme-toggle');
+      if (!button) return;
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      function system() {
+        return media.matches ? 'dark' : 'light';
+      }
+      function override() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        return attr === 'light' || attr === 'dark' ? attr : null;
+      }
+      function current() {
+        return override() || system();
+      }
+      // Without an override, the page follows the system setting again.
+      function clearOverride() {
+        document.documentElement.removeAttribute('data-theme');
+        try {
+          sessionStorage.removeItem('theme');
+        } catch (e) {}
+      }
+      function updateLabel() {
+        var target = current() === 'dark' ? 'light' : 'dark';
+        button.setAttribute('aria-label', 'Switch to ' + target + ' theme');
+        button.title = button.getAttribute('aria-label');
+      }
+      button.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        if (next === system()) {
+          clearOverride();
+        } else {
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            sessionStorage.setItem('theme', next);
+          } catch (e) {}
+        }
+        updateLabel();
+      });
+      function onSystemChange() {
+        if (override() === system()) clearOverride();
+        updateLabel();
+      }
+      if (media.addEventListener) {
+        media.addEventListener('change', onSystemChange);
+      } else if (media.addListener) {
+        media.addListener(onSystemChange);
+      }
+      updateLabel();
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b37c30e7a0554e7390c064aa9ed43f64"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
