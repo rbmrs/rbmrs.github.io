@@ -34,6 +34,9 @@ add_filter(
 	}
 );
 
+// Playground logs visitors in; the toolbar would only get in the way here.
+add_filter( 'show_admin_bar', '__return_false' );
+
 /** The contact form is a picture of a form: it never sends anything. */
 add_action(
 	'wp_footer',
