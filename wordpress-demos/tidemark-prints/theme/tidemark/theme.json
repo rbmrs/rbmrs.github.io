@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "base", "name": "White", "color": "#ffffff" },
+        { "slug": "contrast", "name": "Deep water", "color": "#0b2430" },
+        { "slug": "accent-1", "name": "Buoy", "color": "#d6452b" },
+        { "slug": "accent-2", "name": "Wall", "color": "#e3e7e6" },
+        { "slug": "accent-3", "name": "Lamp", "color": "#f2c14e" },
+        { "slug": "accent-4", "name": "Slate", "color": "#4d626c" }
+      ]
+    },
+    "layout": { "contentSize": "720px", "wideSize": "1280px" },
+    "typography": {
+      "fontFamilies": [
+        { "slug": "ysabeau", "name": "Ysabeau Office", "fontFamily": "\"Ysabeau Office\", sans-serif",
+          "fontFace": [ { "fontFamily": "Ysabeau Office", "fontWeight": "100 900", "fontStyle": "normal", "src": [ "file:./assets/ysabeau-office.woff2" ] } ] },
+        { "slug": "beiruti", "name": "Beiruti", "fontFamily": "Beiruti, sans-serif",
+          "fontFace": [ { "fontFamily": "Beiruti", "fontWeight": "200 900", "fontStyle": "normal", "src": [ "file:./assets/beiruti.woff2" ] } ] }
+      ]
+    }
+  },
+  "styles": {
+    "typography": { "fontFamily": "var:preset|font-family|ysabeau", "fontSize": "18px", "fontWeight": "450", "lineHeight": "1.5", "letterSpacing": "0" },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "var:preset|font-family|beiruti", "fontWeight": "700", "letterSpacing": "-0.01em", "lineHeight": "1" } },
+      "button": {
+        "color": { "background": "var:preset|color|contrast", "text": "var:preset|color|base" },
+        "border": { "radius": "0" },
+        "typography": { "fontFamily": "var:preset|font-family|ysabeau", "fontSize": "18px", "fontWeight": "650" },
+        "spacing": { "padding": { "top": "14px", "bottom": "14px", "left": "24px", "right": "24px" } },
+        ":hover": { "color": { "background": "var:preset|color|accent-1", "text": "var:preset|color|base" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+/* BEFORE. Broken on purpose for this demo: every size is a fixed desktop
+   pixel value and there is not one media query. It looks right at 1280px and
+   up, and falls apart below that. */
+
+.fh-header { display: flex; flex-wrap: nowrap; align-items: center; gap: 40px; min-width: 1180px; padding: 22px 64px; box-sizing: border-box; }
+.fh-nav { margin-left: auto; }
+.fh-nav .wp-block-navigation__container { flex-wrap: nowrap; gap: 32px; white-space: nowrap; }
+
+.fh-hero { position: relative; height: 640px; overflow: hidden; }
+.fh-hero__img { position: absolute; inset: 0; margin: 0; }
+.fh-hero__panel { position: absolute; left: 64px; bottom: 0; width: 660px; padding: 44px 48px 40px; box-sizing: border-box; }
+.fh-hero h1 { font-size: 64px; }
+
+.fh-season { padding: 88px 64px; }
+.fh-season__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }
+.fh-season h2, .fh-split h2, .fh-visit h2 { font-size: 44px; }
+.fh-season__head > * { margin: 0; }
+.fh-cards { display: flex; gap: 28px; }
+.fh-card { flex: 1 0 266px; }
+.fh-card .wp-block-image { height: 330px; margin: 0; }
+
+.fh-split { display: flex; align-items: center; padding: 0 64px; }
+.fh-split__img { flex: 0 0 56%; height: 600px; margin: 0; }
+.fh-split__text { flex: 1 0 560px; margin-left: -96px; padding: 48px; box-sizing: border-box; }
+
+.fh-visit { display: flex; gap: 96px; padding: 88px 64px; }
+.fh-visit__hours { flex: 1 0 600px; }
+.fh-hours table { width: 100%; white-space: nowrap; }
+.fh-visit__form { flex: 0 0 420px; }
+.fh-form input, .fh-form textarea { font-size: 13px; }
+
+.fh-pill { position: fixed; right: 24px; bottom: 24px; width: 300px; padding: 18px 22px; border-radius: 6px; box-sizing: border-box; font-size: 15px; z-index: 5; }
+
+.fh-footer { display: flex; justify-content: space-between; align-items: flex-start; padding: 48px 64px 56px; }
+.fh-footer__col { width: 420px; }
+.fh-footer__links { display: flex; gap: 32px; white-space: nowrap; }

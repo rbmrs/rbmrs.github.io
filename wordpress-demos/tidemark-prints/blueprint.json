@@ -1,0 +1,55 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Tidemark Prints: WooCommerce demo shop",
+    "description": "A fictional print shop on WooCommerce with sizes, shipping, a coupon and a test checkout.",
+    "author": "rbmrs",
+    "categories": ["woocommerce", "shop", "demo"]
+  },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "wordpress.org/themes", "slug": "twentytwentyfive" },
+      "options": { "activate": false }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/rbmrs/rbmrs.github.io.git",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress-demos/tidemark-prints/plugin/tidemark-shop"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/rbmrs/rbmrs.github.io.git",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wordpress-demos/tidemark-prints/theme/tidemark"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": { "blogname": "Tidemark Prints", "blogdescription": "Art prints (demo shop)" }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\ntidemark_seed();\n"
+    },
+    { "step": "login", "username": "admin", "password": "password" }
+  ]
+}

@@ -1,0 +1,28 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"tm-main tm-section","layout":{"type":"default"}} -->
+<main class="wp-block-group tm-main tm-section"><!-- wp:woocommerce/store-notices /-->
+<!-- wp:group {"className":"tm-product","layout":{"type":"default"}} -->
+<div class="wp-block-group tm-product"><!-- wp:woocommerce/product-image-gallery /-->
+<!-- wp:group {"className":"tm-product__info","layout":{"type":"default"}} -->
+<div class="wp-block-group tm-product__info"><!-- wp:post-title {"level":1,"__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
+<!-- wp:woocommerce/product-price {"isDescendentOfSingleProductTemplate":true} /-->
+<!-- wp:post-excerpt {"excerptLength":100,"__woocommerceNamespace":"woocommerce/product-query/product-summary"} /-->
+<!-- wp:woocommerce/add-to-cart-form /-->
+<!-- wp:shortcode -->
+[tidemark_shipping_note]
+<!-- /wp:shortcode -->
+<!-- wp:post-content /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- wp:heading {"className":"tm-related"} -->
+<h2 class="wp-block-heading tm-related">More prints</h2>
+<!-- /wp:heading -->
+<!-- wp:woocommerce/product-collection {"queryId":3,"query":{"perPage":4,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[]},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"}} -->
+<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template {"className":"tm-grid"} -->
+<!-- wp:woocommerce/product-image {"imageSizing":"thumbnail","isDescendentOfQueryLoop":true} /-->
+<!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true} /-->
+<!-- /wp:woocommerce/product-template --></div>
+<!-- /wp:woocommerce/product-collection --></main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

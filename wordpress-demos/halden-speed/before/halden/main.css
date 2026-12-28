@@ -1,0 +1,28 @@
+:root { --ink: #14191c; --sky: #dfe6e9; --clay: #b8431c; --mist: #f4f6f6; }
+body { font: 400 18px/1.55 "Fira Sans", sans-serif; color: var(--ink); background: var(--mist); margin: 0; }
+img { max-width: none; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 5vw; }
+.logo { font-weight: 600; line-height: 1.1; color: inherit; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: flex-end; }
+.top nav a { color: inherit; text-decoration: none; padding: 8px 0; }
+.top nav a:hover { color: var(--clay); }
+.intro { font-size: clamp(38px, 7.4vw, 108px); font-weight: 200; line-height: 1.02; letter-spacing: -0.03em; margin: 5vw 5vw 6vw; max-width: 14ch; }
+h2 { font-size: clamp(28px, 3.4vw, 48px); font-weight: 200; letter-spacing: -0.02em; margin: 0 0 32px; }
+h3 { font-size: 20px; font-weight: 500; margin: 14px 0 2px; }
+.slide { position: relative; }
+.slide img { width: 100%; height: min(72vh, 52vw); min-height: 260px; object-fit: cover; }
+.slide__name { position: absolute; left: 5vw; bottom: 24px; margin: 0; background: var(--mist); padding: 8px 14px; font-weight: 500; }
+.projects, .practice, .journal { padding: 8vw 5vw 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+.project img { width: 100%; height: auto; }
+.project p { margin: 0; }
+.practice ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+.practice i { font-size: 32px; color: var(--clay); }
+.practice p { margin: 0; max-width: 34ch; }
+.journal ol { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--ink); }
+.journal a { display: block; padding: 18px 0; border-bottom: 1px solid var(--ink); color: inherit; text-decoration: none; font-size: clamp(20px, 2vw, 28px); font-weight: 300; }
+.journal a:hover { color: var(--clay); }
+.foot { margin-top: 8vw; padding: 8vw 5vw; background: var(--ink); color: var(--mist); }
+.foot__big { font-size: clamp(32px, 5vw, 72px); font-weight: 200; line-height: 1.05; margin: 0 0 24px; }
+.page { padding: 4vw 5vw; max-width: 70ch; }
+@media (max-width: 800px) { .grid, .practice ul { grid-template-columns: 1fr; } }

@@ -1,0 +1,88 @@
+/* AFTER. Same desktop design, repaired so every section can shrink. */
+
+:root { --gutter: clamp(20px, 5vw, 64px); }
+
+/* 1. Header: no minimum width. The menu collapses at 1000px, before it stops
+      fitting, instead of WordPress' default 600px. */
+.fh-header { display: flex; align-items: center; gap: 16px 40px; padding: 22px var(--gutter); box-sizing: border-box; }
+.fh-nav { margin-left: auto; }
+.fh-nav .wp-block-navigation__container { gap: 32px; }
+@media (max-width: 1000px) {
+	.fh-nav { order: 3; margin-left: 0; }
+	.fh-header__cta { margin-left: auto; }
+	.fh-nav .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+	.fh-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none; }
+	.fh-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--paper); color: var(--ink); padding: 24px var(--gutter); }
+	.fh-nav .is-menu-open .wp-block-navigation__container { gap: 4px; font-size: 24px; }
+	.fh-nav.wp-block-navigation .is-menu-open .wp-block-navigation-item__content { display: block; padding: 10px 0; }
+}
+@media (max-width: 480px) {
+	.fh-header { gap: 12px; }
+	.fh-header__cta .wp-block-button__link { padding: 13px 14px; }
+	.fh-header .fh-logo { font-size: 20px; }
+}
+
+/* 2. Hero: the panel sat at a fixed position inside a fixed height, so long
+      text was cut off. Below 782px it goes back into the page flow. */
+.fh-hero { position: relative; min-height: 640px; display: flex; align-items: flex-end; box-sizing: border-box; padding-inline: var(--gutter); }
+.fh-hero__img { position: absolute; inset: 0; margin: 0; }
+.fh-hero__panel { position: relative; width: min(660px, 100%); padding: 44px 48px 40px; box-sizing: border-box; }
+.fh-hero h1 { font-size: clamp(36px, 5.6vw, 64px); }
+@media (max-width: 782px) {
+	.fh-hero { display: block; min-height: 0; padding: 0; }
+	.fh-hero__img { position: static; height: 52vw; min-height: 210px; }
+	.fh-hero__panel { width: auto; padding: 28px var(--gutter) 8px; }
+}
+
+/* 3. Cards: a row that could not wrap pushed the page sideways. */
+.fh-season { padding: clamp(48px, 7vw, 88px) var(--gutter); }
+.fh-season__head { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }
+.fh-season h2, .fh-split h2, .fh-visit h2 { font-size: clamp(30px, 4.2vw, 44px); }
+.fh-season__head > * { margin: 0; }
+.fh-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.fh-card .wp-block-image { height: 330px; margin: 0; }
+@media (max-width: 1100px) {
+	.fh-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+}
+@media (max-width: 600px) {
+	.fh-cards { gap: 28px 16px; }
+	.fh-card .wp-block-image { height: auto; aspect-ratio: 5 / 6; }
+	.fh-card h3 { font-size: 20px; }
+}
+
+/* 4. Workshops: the text box is pulled over the photo on wide screens only. */
+.fh-split { display: flex; align-items: center; padding: 0 var(--gutter); }
+.fh-split__img { flex: 0 0 56%; height: 600px; margin: 0; }
+.fh-split__text { flex: 1 1 560px; margin-left: -96px; padding: 48px; box-sizing: border-box; position: relative; }
+@media (max-width: 960px) {
+	.fh-split { display: block; }
+	.fh-split__img { height: clamp(240px, 50vw, 420px); }
+	.fh-split__text { margin: 0; padding: clamp(24px, 5vw, 48px); }
+}
+
+/* 5. Hours and form: stack them, and let the table wrap. */
+.fh-visit { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 96px; padding: clamp(48px, 7vw, 88px) var(--gutter); }
+.fh-hours table { width: 100%; }
+.fh-form input, .fh-form textarea { font-size: 16px; } /* 13px made iPhones zoom in on every tap */
+@media (max-width: 1100px) {
+	.fh-visit { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+}
+@media (max-width: 480px) {
+	.fh-hours th, .fh-hours td { padding-right: 8px; font-size: 15px; }
+	.fh-hours td:not(:first-child) { white-space: nowrap; }
+}
+
+/* 6. Opening notice: a floating box, 300px wide, sat on top of whatever was
+      being read. Below 960px it becomes a plain strip under the header. */
+.fh-pill { position: fixed; right: 24px; bottom: 24px; width: 300px; padding: 18px 22px; border-radius: 6px; box-sizing: border-box; font-size: 15px; z-index: 5; }
+@media (max-width: 960px) {
+	.fh-pill { position: static; width: auto; border-radius: 0; padding: 12px var(--gutter); }
+}
+
+.fh-footer { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start; padding: 48px var(--gutter) 56px; }
+.fh-footer__col { width: min(420px, 100%); }
+.fh-footer__links { display: flex; flex-wrap: wrap; gap: 0 32px; }
+@media (max-width: 960px) {
+	.fh-footer__links { display: block; width: 100%; }
+	.fh-footer__links a { display: block; padding: 11px 0; }
+}

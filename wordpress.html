@@ -19,26 +19,25 @@
     })();
   </script>
   <title>WordPress — Rafael Moraes</title>
-  <meta name="description" content="Sites on block themes like Kadence and Astra, plus Elementor and Ultimate Member demos. All are fictional, not client sites.">
+  <meta name="description" content="WordPress demos: repairs, speed work, shops and full sites. Fictional businesses, not client work.">
   <meta property="og:title" content="WordPress — Rafael Moraes">
-  <meta property="og:description" content="Sites on block themes like Kadence and Astra, plus Elementor and Ultimate Member demos. All are fictional, not client sites.">
+  <meta property="og:description" content="WordPress demos: repairs, speed work, shops and full sites. Fictional businesses, not client work.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <style>
 .container{max-width:46rem}
-.grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem}
-.card p{margin:0}.card>.shot{margin-bottom:.75rem}.card h3{font-size:1rem;font-weight:600;margin-bottom:.15rem}
-.title a{text-decoration:none}.title a:hover{text-decoration:underline}
-.about{color:var(--color-muted);font-size:.9375rem}.meta{font-size:.8125rem;color:var(--color-muted);margin-top:.25rem!important}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
-.shot{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--color-text) 8%,transparent);border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
+.kinds{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}.kinds[hidden]{display:none}
+.kinds a{display:flex;align-items:center;min-height:2.75rem;padding:0 .9rem;font-size:.875rem;text-decoration:none;border-radius:6px;border:1px solid color-mix(in srgb,var(--color-text) 30%,transparent)}
+.kinds a[aria-current]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 1.25rem}
+.card{position:relative}.card[hidden]{display:none}.card .title{font-size:1rem;font-weight:600;line-height:1.35;margin-top:.6rem}
+.title a{text-decoration:none}.card:hover .title a{text-decoration:underline}.title a::after{content:"";position:absolute;inset:0}
+main .meta{font-size:.8125rem;color:var(--color-muted);margin:.1rem 0 0}
+.shot{aspect-ratio:16/10;border-radius:6px;overflow:hidden;border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.shot.icon{display:grid;place-items:center}.shot.icon img{width:auto;height:72%;object-fit:contain;border-radius:18%}
-.shot.tile{display:grid;place-items:center;background:var(--color-text);color:var(--color-bg);border:0}
-.shot.tile span{font-family:var(--font-heading);font-weight:600;font-size:clamp(1rem,3.5vw,1.6rem);padding:0 1rem;text-align:center;line-height:1.1}
-
-  </style>
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .9rem}.card .title{font-size:.9375rem}}
+</style>
 </head>
 <body>
   <div class="container">
@@ -49,10 +48,18 @@
     <main>
       <section>
         <h2 class="section-label">WordPress</h2>
-        <p>Sites on block themes like Kadence and Astra, plus Elementor and Ultimate Member demos. All are fictional, not client sites.</p>
-      </section>
-      <section>
-<ul class="grid"><li class="card"><div class="shot"><img src="assets/portfolio/dewpoint.jpg" alt="Dewpoint Journal home page" loading="lazy"></div><h3 class="title"><a href="https://dewpoint-journal-demo.netlify.app" target="_blank" rel="noopener noreferrer">Dewpoint Journal</a></h3><p class="about">Skincare journal with a custom home page, articles and category navigation.</p><p class="meta">Kadence · Demo site</p></li><li class="card"><div class="shot"><img src="assets/portfolio/cedarrow.jpg" alt="Cedar Row Dental Studio home page" loading="lazy"></div><h3 class="title"><a href="https://cedar-row-dental-demo.netlify.app" target="_blank" rel="noopener noreferrer">Cedar Row Dental Studio</a></h3><p class="about">Local dental practice with services, a new-patient FAQ and a booking page.</p><p class="meta">Astra · Demo site</p></li><li class="card"><div class="shot"><img src="assets/portfolio/oakmortar.jpg" alt="Oak &amp; Mortar Renovations home page" loading="lazy"></div><h3 class="title"><a href="https://oak-mortar-demo.netlify.app" target="_blank" rel="noopener noreferrer">Oak &amp; Mortar Renovations</a></h3><p class="about">Five-page home renovation company site with services, project gallery, reviews and an estimate request form.</p><p class="meta">Elementor · Demo site</p></li><li class="card"><div class="shot"><img src="assets/portfolio/harbormutual.jpg" alt="Harbor Mutual Aid volunteer dashboard" loading="lazy"></div><h3 class="title"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rbmrs/rbmrs.github.io/main/wordpress-demos/harbor-mutual-aid/blueprint.json" target="_blank" rel="noopener noreferrer">Harbor Mutual Aid</a></h3><p class="about">Membership site with custom Volunteer and Sponsor dashboards on Ultimate Member. Opens in WordPress Playground — use the demo account switcher, or maya.chen / jordan.okonkwo.</p><p class="meta">Ultimate Member · Demo site</p></li></ul>
+        <p>Demos I built with fictional businesses, not client work.</p>
+        <nav class="kinds" aria-label="Filter by kind of work" hidden><a href="#all">All</a><a href="#fixes">Fixes</a><a href="#speed">Speed</a><a href="#shops">Shops</a><a href="#sites">Sites</a></nav>
+        <!-- One line per example. data-kind matches a filter link above. -->
+        <ul class="grid">
+          <li class="card" data-kind="fixes"><div class="shot"><img src="assets/portfolio/fernhill.jpg" alt="Same page on a phone before and after the repair" loading="lazy"></div><h3 class="title"><a href="./wordpress-mobile-fix">Mobile layout fix</a></h3><p class="meta">Before and after</p></li>
+          <li class="card" data-kind="speed"><div class="shot"><img src="assets/portfolio/halden.jpg" alt="Same page after two seconds, before and after the repair" loading="lazy"></div><h3 class="title"><a href="./wordpress-speed">Speed repair</a></h3><p class="meta">Phone score 62 to 100</p></li>
+          <li class="card" data-kind="shops"><div class="shot"><img src="assets/portfolio/tidemark.jpg" alt="Print shop home page" loading="lazy"></div><h3 class="title"><a href="./wordpress-shop">WooCommerce shop</a></h3><p class="meta">Test checkout</p></li>
+          <li class="card" data-kind="sites"><div class="shot"><img src="assets/portfolio/dewpoint.jpg" alt="Skincare journal home page" loading="lazy"></div><h3 class="title"><a href="https://dewpoint-journal-demo.netlify.app" target="_blank" rel="noopener noreferrer">Skincare journal</a></h3><p class="meta">Kadence</p></li>
+          <li class="card" data-kind="sites"><div class="shot"><img src="assets/portfolio/cedarrow.jpg" alt="Dental practice home page" loading="lazy"></div><h3 class="title"><a href="https://cedar-row-dental-demo.netlify.app" target="_blank" rel="noopener noreferrer">Dental practice</a></h3><p class="meta">Astra</p></li>
+          <li class="card" data-kind="sites"><div class="shot"><img src="assets/portfolio/oakmortar.jpg" alt="Renovation company home page" loading="lazy"></div><h3 class="title"><a href="https://oak-mortar-demo.netlify.app" target="_blank" rel="noopener noreferrer">Renovation company</a></h3><p class="meta">Elementor</p></li>
+          <li class="card" data-kind="sites"><div class="shot"><img src="assets/portfolio/harbormutual.jpg" alt="Volunteer dashboard" loading="lazy"></div><h3 class="title"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rbmrs/rbmrs.github.io/main/wordpress-demos/harbor-mutual-aid/blueprint.json" target="_blank" rel="noopener noreferrer">Member dashboards</a></h3><p class="meta">Ultimate Member</p></li>
+        </ul>
       </section>
     </main>
 
@@ -160,6 +167,26 @@
         media.addListener(onSystemChange);
       }
       updateLabel();
+    })();
+  </script>
+  <script>
+    // #fixes, #speed, #shops and #sites show one kind of work, so each filter has its own link to send.
+    (function () {
+      var links = document.querySelectorAll('.kinds a');
+      var cards = document.querySelectorAll('[data-kind]');
+      function show() {
+        var kind = location.hash.slice(1);
+        var known = Array.prototype.some.call(cards, function (card) { return card.dataset.kind === kind; });
+        if (!known) kind = 'all';
+        cards.forEach(function (card) { card.hidden = kind !== 'all' && card.dataset.kind !== kind; });
+        links.forEach(function (link) {
+          if (link.hash === '#' + kind) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      document.querySelector('.kinds').hidden = false;
+      window.addEventListener('hashchange', show);
+      show();
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b37c30e7a0554e7390c064aa9ed43f64"}'></script><!-- End Cloudflare Web Analytics -->

@@ -1,0 +1,19 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"tm-main tm-section","layout":{"type":"default"}} -->
+<main class="wp-block-group tm-main tm-section"><!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+<!-- wp:woocommerce/store-notices /-->
+<!-- wp:group {"className":"tm-tools","layout":{"type":"flex","justifyContent":"space-between"}} -->
+<div class="wp-block-group tm-tools"><!-- wp:html -->
+<nav class="tm-cats" aria-label="Collections"><a href="/shop/">All</a><a href="/product-category/open-water/">Open water</a><a href="/product-category/shoreline/">Shoreline</a><a href="/product-category/harbour/">Harbour</a></nav>
+<!-- /wp:html -->
+<!-- wp:woocommerce/catalog-sorting /--></div>
+<!-- /wp:group -->
+<!-- wp:woocommerce/product-collection {"queryId":2,"query":{"perPage":12,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"menu_order","search":"","exclude":[],"inherit":true,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[]},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"forcePageReload":true} -->
+<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template {"className":"tm-grid"} -->
+<!-- wp:woocommerce/product-image {"imageSizing":"thumbnail","isDescendentOfQueryLoop":true} /-->
+<!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+<!-- wp:woocommerce/product-price {"isDescendentOfQueryLoop":true} /-->
+<!-- /wp:woocommerce/product-template --></div>
+<!-- /wp:woocommerce/product-collection --></main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
