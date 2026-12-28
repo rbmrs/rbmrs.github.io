@@ -27,3 +27,9 @@ add_filter(
 	fn( $blocks ) => array_values( array_diff( $blocks, array( 'woocommerce/customer-account' ) ) ),
 	100
 );
+
+/** Links in the templates are written as "/shop/". Make them right when WordPress lives in a subfolder. */
+add_filter(
+	'render_block',
+	fn( $html ) => str_contains( $html, 'href="/' ) ? preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html ) : $html
+);
