@@ -18,78 +18,32 @@
       } catch (e) {}
     })();
   </script>
-  <title>Speeding up a slow WordPress site — Rafael Moraes</title>
-  <meta name="description" content="A WordPress demo site built slow on purpose and then repaired: Lighthouse phone score 62 before, 100 after, with the full reports. Fictional business, not client work.">
-  <meta property="og:title" content="Speeding up a slow WordPress site — Rafael Moraes">
-  <meta property="og:description" content="A WordPress demo site built slow on purpose and then repaired: Lighthouse phone score 62 before, 100 after, with the full reports. Fictional business, not client work.">
+  <title>Speed repair — Rafael Moraes</title>
+  <meta name="description" content="A slow WordPress demo site made fast: Lighthouse phone score 62 before, 100 after. Fictional business, not client work.">
+  <meta property="og:title" content="Speed repair — Rafael Moraes">
+  <meta property="og:description" content="A slow WordPress demo site made fast: Lighthouse phone score 62 before, 100 after. Fictional business, not client work.">
   <meta property="og:image" content="https://rbmrs.dev/assets/portfolio/halden.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-.container{max-width:46rem}
-.badge-demo{display:inline-block;font-size:.8125rem;color:var(--color-muted);border:1px solid color-mix(in srgb,var(--color-text) 25%,transparent);border-radius:999px;padding:.15rem .7rem;margin-bottom:1rem}
-.cta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 0}
-.note{font-size:.9375rem;color:var(--color-muted)}
-.fixes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
-.fixes h3{font-size:1rem;font-weight:600;margin-bottom:.25rem}.fixes p{margin:0}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:26rem;font-size:.9375rem;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid color-mix(in srgb,var(--color-text) 15%,transparent)}
-td:last-child{font-weight:600}
-.wide{width:min(72rem,100vw - 2*var(--spacing));margin:0 0 0 50%;translate:-50% 0}
-.wide .scroll{border-radius:6px}.wide img{display:block;width:100%;min-width:44rem;height:auto;border-radius:6px}
-figcaption{font-size:.875rem;color:var(--color-muted);margin-top:.5rem}
-</style>
+  <link rel="stylesheet" href="css/example.css">
 </head>
 <body>
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="./">rbmrs.dev</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./portfolio">Portfolio</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./wordpress">WordPress</a><span class="crumbs-sep" aria-hidden="true">/</span><span aria-current="page">Speed</span>
+      <a href="./">rbmrs.dev</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./portfolio">Portfolio</a><span class="crumbs-sep" aria-hidden="true">/</span><a href="./wordpress">WordPress</a><span class="crumbs-sep" aria-hidden="true">/</span><span aria-current="page">Speed repair</span>
     </nav>
 
     <main>
-<section>
-        <p class="badge-demo">Demo site · fictional business, not client work</p>
-        <h1 class="section-label" style="font-size:1.5rem;color:var(--color-text);font-family:var(--font-heading);font-weight:600;line-height:1.25">Speeding up a slow WordPress site</h1>
-        <p>Halden Architects is a WordPress site I built slow on purpose, with habits that are common on real sites: full-size photos, a library for everything and no caching. Then I made it fast and kept the same content and almost the same look.</p>
-      </section>
+      <h1 class="ex-title">Speed repair</h1>
+      <p class="ex-label">Demo · fictional business, slow on purpose</p>
+      <p class="ex-line">Full-size photos, heavy libraries, no cache. All fixed, same design.</p>
 
-      <section>
-        <h2 class="section-label">Results on a phone</h2>
-        <div class="scroll" tabindex="0" role="region" aria-label="Test results"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Lighthouse performance score</td><td>62</td><td>100</td></tr><tr><td>Largest photo or text visible (LCP)</td><td>12.1 s</td><td>1.6 s</td></tr><tr><td>First text visible (FCP)</td><td>2.1 s</td><td>0.6 s</td></tr><tr><td>Layout shift (CLS)</td><td>0.199</td><td>0.001</td></tr><tr><td>Downloaded</td><td>3.3 MB</td><td>0.23 MB</td></tr><tr><td>Requests</td><td>30</td><td>13</td></tr></tbody></table></div>
-      </section>
+      <div class="ex-shot"><img src="assets/portfolio/halden.jpg" alt="The site two seconds after opening on slow 4G: no photo before, complete after" width="1200" height="675"></div>
+      <table class="ex-results"><thead><tr><th scope="col"><span hidden>Measure</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Phone score</th><td>62</td><td>100</td></tr><tr><th scope="row">Main photo visible</th><td>12.1 s</td><td>1.6 s</td></tr><tr><th scope="row">Download</th><td>3.3 MB</td><td>0.23 MB</td></tr></tbody></table>
+      <p class="ex-note">Lighthouse, simulated slow 4G, median of five runs on the same computer. Reports: <a href="wordpress-demos/halden-speed/reports/before-mobile.html" target="_blank" rel="noopener">before</a>, <a href="wordpress-demos/halden-speed/reports/after-mobile.html" target="_blank" rel="noopener">after</a>.</p>
 
-      <section>
-        <figure class="wide" style="margin-bottom:0"><div class="scroll" tabindex="0" role="region" aria-label="Loading over time"><img src="assets/portfolio/halden-loading.webp" alt="Two rows of phone screenshots at 2, 4, 6, 9, 12 and 16 seconds. Before: the main photo is only complete at 16 seconds. After: the page is complete at 2 seconds." width="1752" height="1358" loading="lazy"></div><figcaption>Real captures of both sites on the same connection, slowed to slow 4G, 2 to 16 seconds after opening them.</figcaption></figure>
-      </section>
-
-      <section>
-        <h2 class="section-label">What I changed</h2>
-        <ol class="fixes">
-          <li><h3>1. Photos: 2.2 MB down to 0.16 MB</h3><p>The theme sent the 2560px copy of every photo to every phone. WordPress now makes WebP copies at sensible sizes, the browser picks the right one, the first photo loads first and the ones further down wait.</p></li>
-          <li><h3>2. Libraries: removed</h3><p>Bootstrap, jQuery, Slick, Animate.css and Font Awesome were loaded for one photo carousel and three icons. The carousel is now a few lines of CSS and a tiny script, and the icons are drawn in the page.</p></li>
-          <li><h3>3. Fonts: 955 KB down to 55 KB</h3><p>Five full weights of Fira Sans plus the icon font became three weights cut to Latin characters. Text shows right away in a fallback font instead of waiting.</p></li>
-          <li><h3>4. Database: one query instead of thousands of rows</h3><p>The home page loaded all 2,400 journal articles just to print how many belong to each project. One counting query does it now, and the result is saved until an article changes.</p></li>
-          <li><h3>5. Page cache</h3><p>Visitors get a saved copy of the finished page. In this test the server answered in about 110 ms before. Afterwards it took about 24 ms without the cache and 1 to 3 ms with it.</p></li>
-          <li><h3>6. Layout shift</h3><p>Photos had no width and height, so the page jumped while they arrived. Now the space is reserved.</p></li>
-        </ol>
-      </section>
-
-      <section>
-        <h2 class="section-label">How I measured it</h2>
-        <p>Lighthouse 13.9.1 with its default phone settings: a mid-range phone on slow 4G, simulated. I ran it five times on each version and the numbers above come from the median run. The score was the same in all five runs: 62 before and 100 after.</p>
-        <p>Both versions ran on the same computer, on WordPress 7.2 with the same photos and articles. A live site also depends on its host and on the visitor's connection, so expect different numbers there.</p>
-        <p>On desktop the gap is smaller:</p>
-        <div class="scroll" tabindex="0" role="region" aria-label="Test results"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Lighthouse performance score</td><td>91</td><td>100</td></tr><tr><td>Largest photo or text visible (LCP)</td><td>2.0 s</td><td>0.5 s</td></tr></tbody></table></div>
-        <p class="cta">Full reports: <a href="wordpress-demos/halden-speed/reports/before-mobile.html" target="_blank" rel="noopener">phone before</a><a href="wordpress-demos/halden-speed/reports/after-mobile.html" target="_blank" rel="noopener">phone after</a><a href="wordpress-demos/halden-speed/reports/before-desktop.html" target="_blank" rel="noopener">desktop before</a><a href="wordpress-demos/halden-speed/reports/after-desktop.html" target="_blank" rel="noopener">desktop after</a></p>
-      </section>
-
-      <section>
-        <h2 class="section-label">See it</h2>
-        <p>The fast version is online as a static copy, so you can click around or run your own speed test on it. The code of both themes is public, with the scripts I used to fill and measure the sites.</p>
-        <p class="cta"><a href="wordpress-demos/halden-speed/static/" target="_blank" rel="noopener">Open the fast version ↗</a><a href="https://github.com/rbmrs/rbmrs.github.io/tree/main/wordpress-demos/halden-speed/" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="./wordpress">← Back to WordPress</a></p>
-      </section>
+      <p class="ex-links"><a href="wordpress-demos/halden-speed/static/" target="_blank" rel="noopener">Open the fast version ↗</a><a href="https://github.com/rbmrs/rbmrs.github.io/tree/main/wordpress-demos/halden-speed" target="_blank" rel="noopener noreferrer">Fixes and code ↗</a></p>
     </main>
 
     <footer>

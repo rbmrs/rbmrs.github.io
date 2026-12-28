@@ -4,6 +4,32 @@ Before and after of a WordPress speed job. The studio is fictional and the first
 
 Write-up and results: https://rbmrs.dev/wordpress-speed
 
+## Results
+
+| Phone, slow 4G | Before | After |
+| --- | --- | --- |
+| Lighthouse performance score | 62 | 100 |
+| Largest Contentful Paint | 12.1 s | 1.6 s |
+| First Contentful Paint | 2.1 s | 0.6 s |
+| Cumulative Layout Shift | 0.199 | 0.001 |
+| Downloaded | 3.3 MB | 0.23 MB |
+| Requests | 30 | 13 |
+
+On desktop the score went from 91 to 100 and LCP from 2.0 s to 0.5 s.
+
+![Both versions from 2 to 16 seconds after opening, slowed to slow 4G](loading.webp)
+
+A live site also depends on its host and the visitor's connection, so expect different numbers there.
+
+## What I changed
+
+1. **Photos, 2.2 MB to 0.16 MB.** The theme sent the 2560px copy to every phone. WordPress now makes WebP copies, the browser picks the right size, the first photo loads first and the rest wait.
+2. **Libraries removed.** Bootstrap, jQuery, Slick, Animate.css and Font Awesome served one carousel and three icons. Now it is a few lines of CSS, a tiny script and inline SVG.
+3. **Fonts, 955 KB to 55 KB.** Five full weights and an icon font became three weights cut to Latin characters. Text shows in a fallback font right away.
+4. **Database.** The home page loaded all 2,400 articles to count them per project. One counting query does it now, and the result is saved until an article changes.
+5. **Page cache.** The server took about 110 ms before, about 24 ms after without the cache, and 1 to 3 ms with it.
+6. **Layout shift.** Photos now have a width and height, so the page no longer jumps.
+
 ## What's in this folder
 
 - `before/halden`, `after/halden`: the two themes. Same content, same design.

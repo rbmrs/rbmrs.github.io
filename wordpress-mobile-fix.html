@@ -18,39 +18,15 @@
       } catch (e) {}
     })();
   </script>
-  <title>Fixing a broken WordPress mobile layout — Rafael Moraes</title>
-  <meta name="description" content="A WordPress demo site with a layout broken on purpose, the six causes, the repair, and both versions side by side. Fictional business, not client work.">
-  <meta property="og:title" content="Fixing a broken WordPress mobile layout — Rafael Moraes">
-  <meta property="og:description" content="A WordPress demo site with a layout broken on purpose, the six causes, the repair, and both versions side by side. Fictional business, not client work.">
+  <title>Mobile layout fix — Rafael Moraes</title>
+  <meta name="description" content="A WordPress demo layout that broke on phones and tablets, before and after the repair. Fictional business, not client work.">
+  <meta property="og:title" content="Mobile layout fix — Rafael Moraes">
+  <meta property="og:description" content="A WordPress demo layout that broke on phones and tablets, before and after the repair. Fictional business, not client work.">
   <meta property="og:image" content="https://rbmrs.dev/assets/portfolio/fernhill.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-.container{max-width:46rem}
-.badge-demo{display:inline-block;font-size:.8125rem;color:var(--color-muted);border:1px solid color-mix(in srgb,var(--color-text) 25%,transparent);border-radius:999px;padding:.15rem .7rem;margin-bottom:1rem}
-.cta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 0}
-.note{font-size:.9375rem;color:var(--color-muted)}
-.sizes{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
-.sizes button{font:inherit;font-size:.875rem;padding:.45rem .85rem;min-height:2.75rem;border-radius:6px;border:1px solid color-mix(in srgb,var(--color-text) 30%,transparent);background:none;color:inherit;cursor:pointer}
-.sizes button[aria-pressed=true]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
-.pair{width:min(72rem,100vw - 2*var(--spacing));margin-left:50%;translate:-50% 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;justify-items:center}
-.pair figure{margin:0;width:100%;display:flex;flex-direction:column;align-items:center}
-.pair figcaption{font-size:.875rem;margin-bottom:.5rem}
-.frame{overflow:hidden;border-radius:6px;border:1px solid color-mix(in srgb,var(--color-text) 18%,transparent);background:#fff}
-.frame iframe{border:0;display:block;transform-origin:0 0}
-.fixes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem}
-.fixes h3{font-size:1rem;font-weight:600;margin-bottom:.25rem}
-.fixes p{margin-bottom:.6rem}
-pre{overflow-x:auto;font-size:.8125rem;line-height:1.55;padding:.85rem 1rem;border-radius:6px;background:color-mix(in srgb,var(--color-text) 7%,transparent)}
-.del{color:#a3281a}.ins{color:#1c6b36}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .del{color:#f0917f}:root:not([data-theme=light]) .ins{color:#8fd3a2}}
-[data-theme=dark] .del{color:#f0917f}[data-theme=dark] .ins{color:#8fd3a2}
-.scroll{overflow-x:auto}
-table{min-width:30rem;border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid color-mix(in srgb,var(--color-text) 15%,transparent)}
-@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
-</style>
+  <link rel="stylesheet" href="css/example.css">
 </head>
 <body>
   <div class="container">
@@ -59,69 +35,15 @@ th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid color
     </nav>
 
     <main>
-<section>
-        <p class="badge-demo">Demo site · fictional business, not client work</p>
-        <h1 class="section-label" style="font-size:1.5rem;color:var(--color-text);font-family:var(--font-heading);font-weight:600;line-height:1.25">Fixing a WordPress layout that breaks on phones and tablets</h1>
-        <p>Fernhill Nursery is a WordPress site I built with a layout I broke on purpose, using mistakes that are common on real sites. It looks fine on a laptop and falls apart on anything smaller. Then I repaired it without touching the content.</p>
-      </section>
+      <h1 class="ex-title">Mobile layout fix</h1>
+      <p class="ex-label">Demo · fictional business, broken on purpose</p>
+      <p class="ex-line">Broken on phones and tablets. Repaired without touching the content.</p>
 
-      <section>
-        <h2 class="section-label">Before and after, live</h2>
-        <div class="sizes" role="group" aria-label="Screen width">
-          <button type="button" data-w="390" aria-pressed="true">Phone 390px</button>
-          <button type="button" data-w="820" aria-pressed="false">Tablet 820px</button>
-          <button type="button" data-w="1440" aria-pressed="false">Desktop 1440px</button>
-        </div>
-        <div class="pair">
-          <figure><figcaption>Before · <a href="wordpress-demos/fernhill-nursery/static/before/" target="_blank" rel="noopener">open alone</a></figcaption><div class="frame"><iframe src="wordpress-demos/fernhill-nursery/static/before/index.html" title="Fernhill Nursery before the repair" loading="lazy"></iframe></div></figure>
-          <figure><figcaption>After · <a href="wordpress-demos/fernhill-nursery/static/after/" target="_blank" rel="noopener">open alone</a></figcaption><div class="frame"><iframe src="wordpress-demos/fernhill-nursery/static/after/index.html" title="Fernhill Nursery after the repair" loading="lazy"></iframe></div></figure>
-        </div>
-        <p class="note" style="margin-top:1rem">Scroll inside each frame. These are static copies of the WordPress pages, so they open fast.</p>
-      </section>
+      <div class="ex-sizes" role="group" aria-label="Screen width"><button type="button" data-w="390" aria-pressed="true">Phone</button><button type="button" data-w="820" aria-pressed="false">Tablet</button><button type="button" data-w="1440" aria-pressed="false">Desktop</button></div>
+      <div class="ex-pair"><figure><figcaption>Before · <a href="wordpress-demos/fernhill-nursery/static/before/" target="_blank" rel="noopener">open</a></figcaption><div class="ex-frame"><iframe src="wordpress-demos/fernhill-nursery/static/before/index.html" title="Before the repair" loading="lazy"></iframe></div></figure><figure><figcaption>After · <a href="wordpress-demos/fernhill-nursery/static/after/" target="_blank" rel="noopener">open</a></figcaption><div class="ex-frame"><iframe src="wordpress-demos/fernhill-nursery/static/after/index.html" title="After the repair" loading="lazy"></iframe></div></figure></div>
+      <table class="ex-results"><thead><tr><th scope="col"><span hidden>Measure</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Cut off on a phone</th><td>34 of 52 items</td><td>0</td></tr><tr><th scope="row">Cut off on a tablet</th><td>15 of 52 items</td><td>0</td></tr></tbody></table>
 
-      <section>
-        <h2 class="section-label">What was wrong and what I changed</h2>
-        <ol class="fixes">
-          <li><h3>1. The menu never collapsed</h3><p>WordPress folds its menu at 600px, but this one was set to stay open and the header had a minimum width of 1180px. It now folds at 1000px, just before the links stop fitting.</p><pre tabindex="0"><code><span class="del">- .fh-header { min-width: 1180px; }</span>
-<span class="ins">+ @media (max-width: 1000px) {</span>
-<span class="ins">+   .fh-nav …responsive-container-open { display: flex; }</span>
-<span class="ins">+ }</span></code></pre></li>
-          <li><h3>2. The headline was cut off</h3><p>The text box was pinned inside a banner of fixed height, 660px wide on a 390px screen. On small screens it goes back into the page flow, and the type scales.</p><pre tabindex="0"><code><span class="del">- .fh-hero__panel { position: absolute; width: 660px; }</span>
-<span class="del">- .fh-hero h1 { font-size: 64px; }</span>
-<span class="ins">+ .fh-hero__panel { position: relative; width: min(660px, 100%); }</span>
-<span class="ins">+ .fh-hero h1 { font-size: clamp(36px, 5.6vw, 64px); }</span></code></pre></li>
-          <li><h3>3. The plant cards pushed the page sideways</h3><p>Four cards sat in a row that could not wrap. They are now a grid: four across on desktop, two on tablets and phones.</p><pre tabindex="0"><code><span class="del">- .fh-card { flex: 1 0 266px; }</span>
-<span class="ins">+ .fh-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }</span></code></pre></li>
-          <li><h3>4. Text covered the workshop photo</h3><p>A negative margin made a nice overlap on desktop and hid most of the photo on a phone. It now applies on wide screens only.</p><pre tabindex="0"><code><span class="ins">+ @media (max-width: 960px) { .fh-split__text { margin: 0; } }</span></code></pre></li>
-          <li><h3>5. The opening hours and the form ran off the screen</h3><p>Both were locked side by side. They stack now, and the form fields went from 13px to 16px, because iPhones zoom the page when a field is smaller than 16px.</p><pre tabindex="0"><code><span class="del">- .fh-visit { display: flex; }</span>
-<span class="del">- .fh-form input { font-size: 13px; }</span>
-<span class="ins">+ .fh-visit { grid-template-columns: minmax(0, 1fr); }  /* up to 1100px */</span>
-<span class="ins">+ .fh-form input { font-size: 16px; }</span></code></pre></li>
-          <li><h3>6. A floating notice sat on top of the content</h3><p>The opening notice was 300px wide on every screen. On phones and tablets it is now a strip under the header.</p><pre tabindex="0"><code><span class="ins">+ @media (max-width: 960px) { .fh-pill { position: static; width: auto; } }</span></code></pre></li>
-        </ol>
-      </section>
-
-      <section>
-        <h2 class="section-label">How I checked it</h2>
-        <p>I loaded both versions in Chromium at nine widths and measured how wide the page really was, and how many headings, paragraphs, table cells, links and fields ran past the right edge.</p>
-        <div class="scroll" tabindex="0" role="region" aria-label="Measurements"><table>
-          <thead><tr><th>Screen</th><th>Page width before</th><th>Cut off before</th><th>Page width after</th><th>Cut off after</th></tr></thead>
-          <tbody>
-            <tr><td>390px</td><td>1212px</td><td>34 of 52</td><td>390px</td><td>0</td></tr>
-            <tr><td>768px</td><td>1212px</td><td>16 of 52</td><td>768px</td><td>0</td></tr>
-            <tr><td>820px</td><td>1212px</td><td>15 of 52</td><td>820px</td><td>0</td></tr>
-            <tr><td>1024px</td><td>1212px</td><td>8 of 52</td><td>1024px</td><td>0</td></tr>
-            <tr><td>1440px</td><td>1440px</td><td>0</td><td>1440px</td><td>0</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note" style="margin-top:1rem">The other four widths (360, 430, 600 and 1280px) gave the same result: nothing cut off after the repair. On desktop the design stays the same, apart from the larger form fields. I tested in Chromium only, not on physical phones.</p>
-      </section>
-
-      <section>
-        <h2 class="section-label">See the code</h2>
-        <p>The site is a child theme of Twenty Twenty-Five. Only the layout stylesheet and one menu setting differ between the two versions.</p>
-        <p class="cta"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rbmrs/rbmrs.github.io/main/wordpress-demos/fernhill-nursery/blueprint.json" target="_blank" rel="noopener noreferrer">Open the real WordPress ↗</a><a href="https://github.com/rbmrs/rbmrs.github.io/tree/main/wordpress-demos/fernhill-nursery/theme/fernhill-nursery" target="_blank" rel="noopener noreferrer">Theme code ↗</a><a href="./wordpress">← Back to WordPress</a></p>
-      </section>
+      <p class="ex-links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rbmrs/rbmrs.github.io/main/wordpress-demos/fernhill-nursery/blueprint.json" target="_blank" rel="noopener noreferrer">Open in WordPress ↗</a><a href="https://github.com/rbmrs/rbmrs.github.io/tree/main/wordpress-demos/fernhill-nursery" target="_blank" rel="noopener noreferrer">Fixes and code ↗</a></p>
     </main>
 
     <footer>
@@ -230,37 +152,7 @@ th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid color
       updateLabel();
     })();
   </script>
-  <script>
-// Sizes both frames to a real device width, then scales them down to fit.
-    (function () {
-      var width = 390;
-      var buttons = document.querySelectorAll('[data-w]');
-      function fit() {
-        document.querySelectorAll('.frame').forEach(function (frame) {
-          var iframe = frame.firstElementChild;
-          var room = frame.parentNode.clientWidth - 2;
-          var height = width < 600 ? 780 : 1000;
-          var scale = Math.min(1, room / width);
-          iframe.style.width = width + 'px';
-          iframe.style.height = height + 'px';
-          iframe.style.transform = 'scale(' + scale + ')';
-          frame.style.width = width * scale + 2 + 'px';
-          frame.style.height = height * scale + 2 + 'px';
-        });
-      }
-      buttons.forEach(function (button) {
-        button.addEventListener('click', function () {
-          width = Number(button.dataset.w);
-          buttons.forEach(function (other) {
-            other.setAttribute('aria-pressed', String(other === button));
-          });
-          fit();
-        });
-      });
-      window.addEventListener('resize', fit);
-      fit();
-    })();
-  </script>
+  <script src="assets/compare.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b37c30e7a0554e7390c064aa9ed43f64"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

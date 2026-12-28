@@ -10,6 +10,14 @@ Write-up: https://rbmrs.dev/wordpress-shop
 
 Add a print, use the code `DEMO10` and place an order. The address is filled in for you.
 
+## What works
+
+- **Products:** eight prints in three sizes, each with its own price and stock. One is on sale and one size is sold out.
+- **Free shipping note:** a bar shows what is missing for free shipping and updates with the cart. Custom code in the plugin.
+- **Shipping:** $6 flat, or free from $75.
+- **Coupon:** `DEMO10` takes 10% off.
+- **Checkout:** WooCommerce's block checkout with a test payment, up to the order confirmation.
+
 ## What's in this folder
 
 - `theme/tidemark/`: child theme of Twenty Twenty-Five with block templates for the home, shop, category, product and checkout pages

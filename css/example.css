@@ -1,0 +1,35 @@
+/* Shared by every example page (wordpress-*.html). Keep a page to: label, one
+   line, pictures, result, links. Longer notes go in the demo's README. */
+.container { max-width: 46rem; }
+.ex-title { font-family: var(--font-heading); font-weight: 600; font-size: 1.75rem; line-height: 1.2; margin-bottom: .35rem; }
+.ex-label { font-size: .875rem; color: var(--color-muted); }
+main .ex-label { margin-bottom: .75rem; }
+.ex-line { max-width: 36rem; }
+main .ex-line { margin-bottom: 1.25rem; }
+
+.ex-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.25rem; }
+.ex-links a { padding: .6rem 0; }
+.ex-links a:first-child { font-weight: 600; }
+.ex-note { font-size: .875rem; color: var(--color-muted); max-width: 36rem; }
+main .ex-note { margin: .5rem 0 0; }
+
+.ex-shot img, .ex-phones img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); }
+.ex-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
+
+/* Results: what was measured, before, after */
+.ex-results { width: 100%; border-collapse: collapse; margin: 1.25rem 0 0; font-variant-numeric: tabular-nums; }
+.ex-results th, .ex-results td { text-align: left; padding: .45rem .75rem .45rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent); font-weight: 400; }
+.ex-results thead th { font-size: .8125rem; color: var(--color-muted); }
+.ex-results td:last-child { font-weight: 600; padding-right: 0; }
+
+/* Live before and after frames, sized by assets/compare.js */
+.ex-sizes { display: flex; gap: .5rem; margin-bottom: .75rem; }
+.ex-sizes button { font: inherit; font-size: .875rem; padding: 0 .9rem; min-height: 2.75rem; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent); background: none; color: inherit; cursor: pointer; }
+.ex-sizes button[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.ex-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.ex-pair figure { position: relative; margin: 0; }
+.ex-pair figcaption { font-size: .875rem; margin-bottom: .35rem; }
+.ex-frame { overflow: hidden; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent); background: #fff; }
+.ex-frame iframe { border: 0; display: block; transform-origin: 0 0; }
+/* On a phone the frames are too small to scroll in, so the whole frame is a link. */
+@media (max-width: 700px) { .ex-pair figcaption a::after { content: ""; position: absolute; inset: 0; z-index: 1; } }

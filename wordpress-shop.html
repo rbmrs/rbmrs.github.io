@@ -18,26 +18,15 @@
       } catch (e) {}
     })();
   </script>
-  <title>Tidemark Prints, a WooCommerce shop — Rafael Moraes</title>
-  <meta name="description" content="A working WooCommerce demo shop with sizes, stock, shipping, a coupon and a test checkout. Fictional business, not client work.">
-  <meta property="og:title" content="Tidemark Prints, a WooCommerce shop — Rafael Moraes">
-  <meta property="og:description" content="A working WooCommerce demo shop with sizes, stock, shipping, a coupon and a test checkout. Fictional business, not client work.">
+  <title>WooCommerce shop — Rafael Moraes</title>
+  <meta name="description" content="A working WooCommerce demo shop with a test checkout. Fictional business, not client work.">
+  <meta property="og:title" content="WooCommerce shop — Rafael Moraes">
+  <meta property="og:description" content="A working WooCommerce demo shop with a test checkout. Fictional business, not client work.">
   <meta property="og:image" content="https://rbmrs.dev/assets/portfolio/tidemark.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-.container{max-width:46rem}
-.badge-demo{display:inline-block;font-size:.8125rem;color:var(--color-muted);border:1px solid color-mix(in srgb,var(--color-text) 25%,transparent);border-radius:999px;padding:.15rem .7rem;margin-bottom:1rem}
-.facts{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.5rem}
-.facts li{line-height:1.7}.facts strong{font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 0}
-.note{font-size:.9375rem;color:var(--color-muted)}
-figure{margin:0 0 1.5rem}figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
-figcaption{font-size:.8125rem;color:var(--color-muted);margin-top:.4rem;line-height:1.5}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-@media(max-width:600px){.phones{grid-template-columns:minmax(0,15rem);gap:0}}
-</style>
+  <link rel="stylesheet" href="css/example.css">
 </head>
 <body>
   <div class="container">
@@ -46,40 +35,15 @@ figcaption{font-size:.8125rem;color:var(--color-muted);margin-top:.4rem;line-hei
     </nav>
 
     <main>
-<section>
-        <p class="badge-demo">Demo shop · fictional business, not client work</p>
-        <h1 class="section-label" style="font-size:1.5rem;color:var(--color-text);font-family:var(--font-heading);font-weight:600;line-height:1.25">Tidemark Prints, a WooCommerce shop</h1>
-        <p>A small shop I built for a fictional print studio, from the product page to the order confirmation. You can open it and place a test order. No card is asked for and nothing is charged.</p>
-        <p class="cta"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rbmrs/rbmrs.github.io/main/wordpress-demos/tidemark-prints/blueprint.json" target="_blank" rel="noopener noreferrer">Open the shop ↗</a></p>
-        <p class="note" style="margin-top:.75rem">It runs a real WordPress in your browser, so the first load can take up to a minute. Your copy is private.</p>
-      </section>
+      <h1 class="ex-title">WooCommerce shop</h1>
+      <p class="ex-label">Demo · fictional business, test checkout</p>
+      <p class="ex-line">Sizes, stock, shipping and a coupon. Place a test order: no card, no charge.</p>
 
-      <section>
-        <figure><img src="assets/portfolio/tidemark-home.webp" alt="Tidemark Prints home page with two framed prints and a button to browse" width="1200" height="750"><figcaption>Home page.</figcaption></figure>
-        <figure><img src="assets/portfolio/tidemark-shop.webp" alt="Shop page with eight art prints in a grid, collection links and sorting" width="1200" height="1076" loading="lazy"><figcaption>All eight prints, with collections and sorting.</figcaption></figure>
-      </section>
+      <div class="ex-shot"><img src="assets/portfolio/tidemark.jpg" alt="Tidemark Prints home page with two framed art prints" width="1200" height="675"></div>
+      <div class="ex-phones"><img src="assets/portfolio/tidemark-product-mobile.webp" alt="Product page on a phone" width="520" height="1125" loading="lazy"><img src="assets/portfolio/tidemark-cart-mobile.webp" alt="Cart with a free shipping bar" width="520" height="1125" loading="lazy"><img src="assets/portfolio/tidemark-checkout-mobile.webp" alt="Test checkout" width="520" height="1125" loading="lazy"></div>
+      <p class="ex-note">The first load can take a minute. Try the code DEMO10.</p>
 
-      <section>
-        <h2 class="section-label">On a phone</h2>
-        <div class="phones"><figure><img src="assets/portfolio/tidemark-product-mobile.webp" alt="Product page on a phone with a large print photo" width="520" height="1125" loading="lazy"><figcaption>Product page</figcaption></figure><figure><img src="assets/portfolio/tidemark-cart-mobile.webp" alt="Cart on a phone with a free shipping progress bar" width="520" height="1125" loading="lazy"><figcaption>Cart</figcaption></figure><figure><img src="assets/portfolio/tidemark-checkout-mobile.webp" alt="Checkout on a phone with a note that it is a test" width="520" height="1125" loading="lazy"><figcaption>Test checkout</figcaption></figure></div>
-      </section>
-
-      <section>
-        <h2 class="section-label">What works</h2>
-        <ul class="facts">
-          <li><strong>Products:</strong> eight prints in three sizes, each size with its own price and stock. One print is on sale and one size is sold out.</li>
-          <li><strong>Free shipping note:</strong> a bar shows how much is missing for free shipping and updates while the cart changes. This is my own code.</li>
-          <li><strong>Shipping:</strong> $6 flat, or free from $75, when the paid option disappears.</li>
-          <li><strong>Coupon:</strong> try <code>DEMO10</code> for 10% off.</li>
-          <li><strong>Checkout:</strong> WooCommerce's block checkout with a test payment, up to the order confirmation.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="section-label">How it is built</h2>
-        <p>The look is a child theme of Twenty Twenty-Five, with block templates for the home, shop, product and checkout pages, so they can be edited in the WordPress site editor. A small plugin holds the shop's own features, so they survive a theme change or a WooCommerce update. I drew the artwork in code.</p>
-        <p class="cta"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rbmrs/rbmrs.github.io/main/wordpress-demos/tidemark-prints/blueprint.json" target="_blank" rel="noopener noreferrer">Open the shop ↗</a><a href="https://github.com/rbmrs/rbmrs.github.io/tree/main/wordpress-demos/tidemark-prints/" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="./wordpress">← Back to WordPress</a></p>
-      </section>
+      <p class="ex-links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rbmrs/rbmrs.github.io/main/wordpress-demos/tidemark-prints/blueprint.json" target="_blank" rel="noopener noreferrer">Open the shop ↗</a><a href="https://github.com/rbmrs/rbmrs.github.io/tree/main/wordpress-demos/tidemark-prints" target="_blank" rel="noopener noreferrer">Features and code ↗</a></p>
     </main>
 
     <footer>
