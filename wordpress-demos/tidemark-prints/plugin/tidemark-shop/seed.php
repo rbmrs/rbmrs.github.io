@@ -20,6 +20,15 @@ function tidemark_seed() {
 	WC_Install::install(); // makes sure the shop tables exist, also right after activation
 	WC_Install::create_pages();
 
+	// This shop has no terms page, so checkout should not ask anyone to agree to one.
+	$checkout = get_post( wc_get_page_id( 'checkout' ) );
+	wp_update_post(
+		array(
+			'ID'           => $checkout->ID,
+			'post_content' => wp_slash( str_replace( '"showTerms":true', '"showTerms":false', $checkout->post_content ) ),
+		)
+	);
+
 	foreach ( array(
 		'woocommerce_store_address'          => '1 Example Street',
 		'woocommerce_store_city'             => 'Portland',
